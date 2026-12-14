@@ -464,6 +464,9 @@
         document.addEventListener('DOMContentLoaded', () => show(html), { once: true });
         return;
       }
+      // Совместимость с зашифрованной сборкой 0.1.2 до следующей публикации сайта.
+      html = html.replace('https://github.com/BerlogaDe/Berlogaui/releases/download/publish/BerlogaDPI.exe', 'https://github.com/BerlogaDe/Berlogaui/raw/refs/heads/main/BerlogaDPI.exe')
+                 .replace('<span class="dpi-pre">v0.1.2</span>', '<span class="dpi-pre">v0.1.3</span>');
       document.open();
       const keyScript = siteKey ? `\n<script>window.__SITE_KEY = ${JSON.stringify(siteKey)};<\/script>` : '';
       document.write(html + keyScript);
